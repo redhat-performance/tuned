@@ -56,6 +56,9 @@ class VMPlugin(base.Plugin):
 
 	@classmethod
 	def _get_config_options(self):
+		# NOTE: plugin_sysctl.py contains a list of sysctl options handled by this plugin.
+		# When adding or removing options in this plugin, remember to update the list in
+		# plugin_sysctl.py.
 		return {
 			"transparent_hugepages" : None,
 			"transparent_hugepage" : None,
@@ -239,6 +242,4 @@ class VMPlugin(base.Plugin):
 		elif old_counterpart_value is not None:
 			log.info("Setting option '%s' to '%s'" % (counterpart, old_counterpart_value))
 			cmd.write_to_file(counterpart_path, old_counterpart_value)
-		else:
-			log.info("Not restoring '%s', previous value is the same or unknown." % option)
 		return None

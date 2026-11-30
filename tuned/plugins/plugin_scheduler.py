@@ -575,6 +575,9 @@ class SchedulerPlugin(base.Plugin):
 
 	@classmethod
 	def _get_config_options(cls):
+		# NOTE: plugin_sysctl.py contains a list of sysctl options handled by this plugin.
+		# When adding or removing options in this plugin, remember to update the list in
+		# plugin_sysctl.py.
 		return {
 			"isolated_cores": None,
 			"cgroup_mount_point": consts.DEF_CGROUP_MOUNT_POINT,
