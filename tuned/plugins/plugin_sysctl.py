@@ -12,13 +12,24 @@ import collections
 
 log = tuned.logs.get()
 
-SYSCTL_OPTIONS_HANDLED_BY_VM_PLUGIN = [ \
-	"vm.transparent_hugepage",
-	"vm.transparent_hugepage.defrag",
-	"vm.dirty_bytes",
-	"vm.dirty_ratio",
-	"vm.dirty_background_bytes",
-	"vm.dirty_background_ratio" ]
+SYSCTL_OPTIONS_HANDLED_BY_OTHER_PLUGINS = { \
+	"vm.transparent_hugepage": "vm",
+	"vm.transparent_hugepage.defrag": "vm",
+	"vm.dirty_bytes": "vm",
+	"vm.dirty_ratio": "vm",
+	"vm.dirty_background_bytes": "vm",
+	"vm.dirty_background_ratio": "vm",
+	"kernel.sched_min_granularity_ns": "scheduler",
+	"kernel.sched_base_slice_ns": "scheduler",
+	"kernel.sched_latency_ns": "scheduler",
+	"kernel.sched_wakeup_granularity_ns": "scheduler",
+	"kernel.sched_tunable_scaling": "scheduler",
+	"kernel.sched_migration_cost_ns": "scheduler",
+	"kernel.sched_nr_migrate": "scheduler",
+	"kernel.numa_balancing_scan_delay_ms": "scheduler",
+	"kernel.numa_balancing_scan_period_min_ms": "scheduler",
+	"kernel.numa_balancing_scan_period_max_ms": "scheduler",
+	"kernel.numa_balancing_scan_size_mb": "scheduler" }
 DEPRECATED_SYSCTL_OPTIONS = [ \
 	"base_reachable_time",
 	"retrans_time" ]
@@ -75,10 +86,10 @@ class SysctlPlugin(base.Plugin):
 
 	def _instance_apply_static(self, instance):
 		for option, value in list(instance._sysctl.items()):
-			if option in SYSCTL_OPTIONS_HANDLED_BY_VM_PLUGIN:
+			if option in SYSCTL_OPTIONS_HANDLED_BY_OTHER_PLUGINS:
 				log.warn("Option " + \
-					"'%s' is now handled by the 'vm' TuneD plugin, please consider migration." \
-						% option)
+					"'%s' is now handled by the '%s' TuneD plugin, please consider migration." \
+						% (option, SYSCTL_OPTIONS_HANDLED_BY_OTHER_PLUGINS[option]))
 			original_value = self._read_sysctl(option)
 			if original_value is None:
 				log.error("Option %s will not be set, failed to read the original value."
