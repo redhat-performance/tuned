@@ -56,8 +56,9 @@ class VMPlugin(base.Plugin):
 
 	@classmethod
 	def _get_config_options(self):
-		# if new option is added, please update the
-		# SYSCTL_OPTIONS_HANDLED_BY_VM_PLUGIN list in the plugin_vm.py
+		# NOTE: plugin_sysctl.py contains a list of sysctl options handled by this plugin.
+		# When adding or removing options in this plugin, remember to update the list in
+		# plugin_sysctl.py.
 		return {
 			"transparent_hugepages" : None,
 			"transparent_hugepage" : None,
