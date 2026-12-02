@@ -16,6 +16,13 @@ On Fedora, Red Hat Enterprise Linux, and their derivatives: install the ``tuned`
   # dnf install tuned
 ```
 
+On openSUSE: install the ``tuned`` package (optionally ``tuned-utils`` and
+``tuned-utils-systemtap``):
+
+```bash
+  # zypper install tuned
+```
+
 After installation, start the ``tuned`` service:
 
 ```bash
