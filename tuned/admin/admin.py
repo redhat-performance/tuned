@@ -159,27 +159,39 @@ class Admin(object):
 			print("Unable to get information about profile '%s'" % profile)
 			return False
 
-	def _action_dbus_profile_info(self, profile = ""):
-		if profile == "":
-			profile = self._dbus_get_active_profile()
-		if profile:
-			res = self._print_profile_info(profile, self._controller.profile_info(profile))
-		else:
-			print("No current active profile.")
-			res = False
+	def _action_dbus_profile_info(self, profiles):
+		if len(profiles) == 0:
+		        profile = self._dbus_get_active_profile()
+		        if not profile:
+		                print("No current active profile.")
+		                return self._controller.exit(False)
+		        profiles = profile.split()
+		res = True
+		for i, profile in enumerate(profiles):
+		        if i > 0:
+		                print()
+		        if not self._print_profile_info(profile, self._controller.profile_info(profile)):
+		                res = False
 		return self._controller.exit(res)
 
-	def _action_profile_info(self, profile = ""):
-		if profile == "":
-			try:
-				profile = self._get_active_profile()
-				if profile is None:
-					print("No current active profile.")
-					return False
-			except TunedException as e:
-				self._error(str(e))
-				return False
-		return self._print_profile_info(profile, self._profiles_locator.get_profile_attrs(profile, [consts.PROFILE_ATTR_SUMMARY, consts.PROFILE_ATTR_DESCRIPTION], ["", ""]))
+	def _action_profile_info(self, profiles):
+		if len(profiles) == 0:
+		        try:
+		                profile = self._get_active_profile()
+		                if profile is None:
+		                        print("No current active profile.")
+		                        return False
+		                profiles = profile.split()
+		        except TunedException as e:
+		                self._error(str(e))
+		                return False
+		res = True
+		for i, profile in enumerate(profiles):
+		        if i > 0:
+		                print()
+		        if not self._print_profile_info(profile, self._profiles_locator.get_profile_attrs(profile, [consts.PROFILE_ATTR_SUMMARY, consts.PROFILE_ATTR_DESCRIPTION], ["", ""])):
+		                res = False
+		return res
 
 	def _print_profile_name(self, profile_name):
 		if profile_name is None:
