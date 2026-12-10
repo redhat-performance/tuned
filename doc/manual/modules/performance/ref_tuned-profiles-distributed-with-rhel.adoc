@@ -69,6 +69,9 @@ A profile optimized for Oracle databases loads based on `throughput-performance`
 `desktop`::
 A profile optimized for desktops, based on the `balanced` profile. It additionally enables scheduler autogroups for better response of interactive applications.
 
+`desktop-performance`::
+A profile for desktops and laptops that want more performance than `balanced`, used by `tuned-ppd` for the `performance` power profile on laptops, convertibles, tablets and handsets. It is based on the `balanced` profile with performance energy hints, the performance platform profile, SATA link and Radeon power saving turned off, and the writeback and readahead settings of `throughput-performance`. Unlike `throughput-performance`, it does not pin the CPU frequency at its maximum, so that CPU cores sharing a package power limit with an integrated GPU leave the GPU its power budget.
+
 `cpu-partitioning`::
 The `cpu-partitioning` profile partitions the system CPUs into isolated and housekeeping CPUs. To reduce jitter and interruptions on an isolated CPU, the profile clears the isolated CPU from user-space processes, movable kernel threads, interrupt handlers, and kernel timers.
 +

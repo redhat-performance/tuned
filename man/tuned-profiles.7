@@ -113,6 +113,17 @@ Profile optimized for desktops based on balanced profile. It additionally
 enables scheduler autogroups for better response of interactive applications.
 
 .TP
+.BI "desktop\-performance"
+Profile for desktops and laptops that want more performance than balanced,
+used by tuned\-ppd for the "performance" power profile on laptops,
+convertibles, tablets and handsets. It is based on the
+balanced profile with performance energy hints, the performance platform
+profile, SATA link and Radeon power saving turned off and the writeback and readahead
+settings of throughput\-performance. Unlike throughput\-performance it
+does not pin the CPU frequency at its maximum, so that CPU cores sharing a
+package power limit with an integrated GPU leave the GPU its power budget.
+
+.TP
 .BI "hpc\-compute"
 Profile optimized for high\-performance computing. It is based on the
 latency\-performance profile.
