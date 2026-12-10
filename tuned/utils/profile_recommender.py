@@ -93,7 +93,7 @@ class ProfileRecommender:
 						if len(ps.find_by_regex(re.compile(value))) == 0:
 							match = False
 					elif option == "chassis_type":
-						chassis_type = self._get_chassis_type()
+						chassis_type = self.get_chassis_type()
 
 						if not re.match(value, chassis_type, re.IGNORECASE):
 							match = False
@@ -127,7 +127,7 @@ class ProfileRecommender:
 			log.error("error processing '%s', %s" % (fname, e))
 		return matching_profile
 
-	def _get_chassis_type(self):
+	def get_chassis_type(self):
 		if self._chassis_type is not None:
 			log.debug("returning cached chassis type '%s'" % self._chassis_type)
 			return self._chassis_type
@@ -147,6 +147,8 @@ class ProfileRecommender:
 			self._chassis_type = DMI_CHASSIS_TYPES[chassis_type_id]
 		except IndexError:
 			log.error("Unknown chassis type id read from dmi sysfs: %d" % chassis_type_id)
+		except ValueError:
+			log.error("Invalid chassis type read from dmi sysfs")
 		except (OSError, IOError) as e:
 			log.warning("error accessing dmi sysfs file: %s" % e)
 
