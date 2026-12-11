@@ -18,12 +18,38 @@ BATTERY_DETECTION_OPTION = "battery_detection"
 CHASSIS_DETECTION_OPTION = "chassis_detection"
 SYSFS_ACPI_MONITOR_OPTION = "sysfs_acpi_monitor"
 
-# SMBIOS chassis types of portable machines, as named by the profile recommender
-PORTABLE_CHASSIS_TYPES = {"Portable", "Laptop", "Notebook", "Hand Held", "Sub Notebook",
+# Chassis types of portable machines, as named by systemd-hostnamed and, for
+# the SMBIOS fallback, by the profile recommender
+PORTABLE_CHASSIS_TYPES = {"laptop", "convertible", "tablet", "handset", "watch",
+                          "Portable", "Laptop", "Notebook", "Hand Held", "Sub Notebook",
                           "Tablet", "Convertible", "Detachable"}
 
 
+def get_hostnamed_chassis():
+    """
+    Returns the chassis type from systemd-hostnamed, or None if it is not
+    available or does not know the chassis type.
+    """
+    try:
+        import dbus
+        chassis_type = dbus.SystemBus().call_blocking(
+            "org.freedesktop.hostname1", "/org/freedesktop/hostname1", dbus.PROPERTIES_IFACE,
+            "Get", "ss", ("org.freedesktop.hostname1", "Chassis"), timeout=10)
+        return str(chassis_type) or None
+    except Exception as error:
+        get_dbus_name = getattr(error, "get_dbus_name", None)
+        if isinstance(error, ImportError) or \
+                (get_dbus_name and get_dbus_name() == "org.freedesktop.DBus.Error.ServiceUnknown"):
+            log.debug("systemd-hostnamed is not available: %s" % error)
+        else:
+            log.info("Could not get the chassis type from systemd-hostnamed: %s" % error)
+        return None
+
+
 def get_chassis_type():
+    chassis_type = get_hostnamed_chassis()
+    if chassis_type:
+        return chassis_type
     from tuned.utils.profile_recommender import ProfileRecommender
     return ProfileRecommender().get_chassis_type()
 
