@@ -79,11 +79,12 @@ Hybrid Engine is enabled.
 
 .TP
 .BI "performance"
-Common performance tuning that throughput\-performance is based on. It sets
-the CPU energy performance bias and energy performance preference to
-performance, enables CPU boost, sets the ACPI platform profile to performance,
-raises the writeback limits, increases disk readahead and disables video panel
-power savings. It does not change the CPU governor.
+Common performance tuning that throughput\-performance and
+desktop\-performance are based on. It sets the CPU energy performance bias
+and energy performance preference to performance, enables CPU boost, sets the
+ACPI platform profile to performance, raises the writeback limits, increases
+disk readahead and disables video panel power savings. It does not change the
+CPU governor.
 
 .TP
 .BI "throughput\-performance"
@@ -121,6 +122,16 @@ tunes several other network related sysctl parameters.
 .BI "desktop"
 Profile optimized for desktops based on balanced profile. It additionally
 enables scheduler autogroups for better response of interactive applications.
+
+.TP
+.BI "desktop\-performance"
+Profile for desktops and laptops that want more performance than balanced,
+used by tuned\-ppd for the "performance" power profile. It is based on the
+balanced and performance profiles and additionally turns off SATA link and
+Radeon power saving. It keeps the CPU governor of balanced: unlike
+throughput\-performance it does not pin the minimum CPU frequency at the
+maximum, so CPU cores that share a package power limit with an integrated GPU
+leave the GPU its power budget.
 
 .TP
 .BI "hpc\-compute"

@@ -28,7 +28,7 @@ That is why the `balanced` profile can be generally a better option.
 --
 
 `performance`::
-Common performance tuning that the `throughput-performance` profile is based on. It sets the CPU energy performance bias and energy performance preference to `performance`, enables CPU boost, sets the ACPI platform profile to `performance`, raises the writeback limits, increases disk readahead and disables video panel power savings. It does not change the CPU governor.
+Common performance tuning that the `throughput-performance` and `desktop-performance` profiles are based on. It sets the CPU energy performance bias and energy performance preference to `performance`, enables CPU boost, sets the ACPI platform profile to `performance`, raises the writeback limits, increases disk readahead and disables video panel power savings. It does not change the CPU governor.
 
 `throughput-performance`::
 A server profile optimized for high throughput, based on the `performance` profile. It disables power savings mechanisms and enables `sysctl` settings that improve the throughput performance of the disk and network IO. CPU governor is set to `performance`.
@@ -71,6 +71,9 @@ A profile optimized for Oracle databases loads based on `throughput-performance`
 
 `desktop`::
 A profile optimized for desktops, based on the `balanced` profile. It additionally enables scheduler autogroups for better response of interactive applications.
+
+`desktop-performance`::
+A profile for desktops and laptops that want more performance than `balanced`, used by `tuned-ppd` for the `performance` power profile. It is based on the `balanced` and `performance` profiles and additionally turns off SATA link and Radeon power saving. It keeps the CPU governor of `balanced`: unlike `throughput-performance`, it does not pin the minimum CPU frequency at the maximum, so CPU cores that share a package power limit with an integrated GPU leave the GPU its power budget.
 
 `cpu-partitioning`::
 The `cpu-partitioning` profile partitions the system CPUs into isolated and housekeeping CPUs. To reduce jitter and interruptions on an isolated CPU, the profile clears the isolated CPU from user-space processes, movable kernel threads, interrupt handlers, and kernel timers.
