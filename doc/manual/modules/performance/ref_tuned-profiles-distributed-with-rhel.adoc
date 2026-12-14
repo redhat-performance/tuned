@@ -27,8 +27,11 @@ Consider there is a defined amount of work that needs to be done, for example a 
 That is why the `balanced` profile can be generally a better option.
 --
 
+`performance`::
+Common performance tuning that the `throughput-performance` profile is based on. It sets the CPU energy performance bias and energy performance preference to `performance`, enables CPU boost, sets the ACPI platform profile to `performance`, raises the writeback limits, increases disk readahead and disables video panel power savings. It does not change the CPU governor.
+
 `throughput-performance`::
-A server profile optimized for high throughput. It disables power savings mechanisms and enables `sysctl` settings that improve the throughput performance of the disk and network IO. CPU governor is set to `performance`.
+A server profile optimized for high throughput, based on the `performance` profile. It disables power savings mechanisms and enables `sysctl` settings that improve the throughput performance of the disk and network IO. CPU governor is set to `performance`.
 +
 It changes the `energy_performance_preference` and `scaling_governor` attribute to the `performance` profile.
 
