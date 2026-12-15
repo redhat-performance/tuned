@@ -1,7 +1,6 @@
 import errno
 import hashlib
 import tuned.logs
-import copy
 import os
 import shutil
 import tuned.consts as consts
