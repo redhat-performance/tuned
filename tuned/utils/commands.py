@@ -1,7 +1,5 @@
 import errno
-import hashlib
 import tuned.logs
-import copy
 import os
 import shutil
 import tuned.consts as consts
@@ -218,13 +216,9 @@ class commands:
 
 		return self.write_to_file(f, data)
 
-	# calcualates md5sum of file 'f'
-	def md5sum(self, f):
-		data = self.read_file(f)
-		return hashlib.md5(str(data).encode("utf-8")).hexdigest()
-
 	# calcualates sha256sum of file 'f'
 	def sha256sum(self, f):
+		import hashlib
 		data = self.read_file(f)
 		return hashlib.sha256(str(data).encode("utf-8")).hexdigest()
 
