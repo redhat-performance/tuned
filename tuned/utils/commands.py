@@ -1,5 +1,4 @@
 import errno
-import hashlib
 import tuned.logs
 import os
 import shutil
@@ -219,6 +218,7 @@ class commands:
 
 	# calcualates sha256sum of file 'f'
 	def sha256sum(self, f):
+		import hashlib
 		data = self.read_file(f)
 		return hashlib.sha256(str(data).encode("utf-8")).hexdigest()
 
