@@ -375,6 +375,9 @@ class CPULatencyPlugin(hotplug.Plugin):
 		if instance._first_instance:
 			instance._load_monitor = self._monitors_repository.create("load", None)
 
+	def _check_intel_pstate_attr(self, attr):
+		return os.path.exists("/sys/devices/system/cpu/intel_pstate/%s" % attr)
+
 	def _get_intel_pstate_attr(self, attr):
 		return self._cmd.read_file("/sys/devices/system/cpu/intel_pstate/%s" % attr, None).strip()
 
@@ -780,6 +783,7 @@ class CPULatencyPlugin(hotplug.Plugin):
 			return None
 		cpu_id = device.lstrip("cpu")
 		boost_set = False
+		no_boost = False
 
 		boost = self._cmd.get_bool(boost)
 		if os.path.exists(self._pstate_boost_path(cpu_id)):
@@ -796,7 +800,8 @@ class CPULatencyPlugin(hotplug.Plugin):
 				else:
 					log.error("Failed to set boost on cpu '%s'. Is the value in the profile correct?" % device)
 		else:
-			log.debug("boost file missing, which can happen on pre 6.11 kernels.")
+			log.debug("boost file missing, which can happen on pre 6.11 kernels, or not supported by HW.")
+			no_boost = True
 
 		# For Intel systems with intel_pstate driver, handle no_turbo
 		# This ensures boost=0 works properly on Intel CPUs
@@ -811,12 +816,12 @@ class CPULatencyPlugin(hotplug.Plugin):
 				except Exception as e:
 					log.warning("Failed to set no_turbo for intel_pstate: %s" % str(e))
 
-		if boost_set or sim:
-			return str(boost)
-		elif boost in ["0", "1"]:
-			log.warning("Unable to set boost on cpu '%s'. Neither per-policy boost nor intel_pstate no_turbo is available." % device)
-
-		return None
+		if not boost_set and boost in ["0", "1"]:
+			if not sim:
+				log.info("Unable to set boost on cpu '%s'. Neither per-policy boost nor intel_pstate no_turbo is available." % device)
+			if no_boost and not self._check_intel_pstate_attr("no_turbo"):
+				return None
+		return str(boost)
 
 	@command_get("boost")
 	def _get_boost(self, device, instance, ignore_missing=False):
