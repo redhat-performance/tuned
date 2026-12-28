@@ -49,5 +49,5 @@ if __name__ == "__main__":
 
     with open(args.out, "w") as out_file:
         out_file.write(intro)
-        for name, docs in class_docs.items():
+        for name, docs in sorted(class_docs.items()):
             out_file.writelines(["\n", "== **%s**\n" % name, "%s\n" % docs])
